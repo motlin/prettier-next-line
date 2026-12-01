@@ -5,10 +5,10 @@ const { __dirname, require } = createEsmUtils(import.meta);
 
 const isProduction = process.env.NODE_ENV === "production";
 const { PRETTIER_DIR } = process.env;
-const { bin } = require(path.join(PRETTIER_DIR, "package.json"));
+const { bin, name } = require(path.join(PRETTIER_DIR, "package.json"));
 const prettierCliEntry = path.join(
   PRETTIER_DIR,
-  typeof bin === "object" ? bin.prettier : bin,
+  typeof bin === "object" ? bin[name] : bin,
 );
 
 const prettierMainEntry = isProduction
